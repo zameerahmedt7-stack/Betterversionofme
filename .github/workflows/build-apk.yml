@@ -20,12 +20,16 @@ jobs:
 
        
 
-      - name: Accept Android SDK licenses
-        run: yes | sdkmanager --licenses
+     
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
 
       - name: Install Android SDK
         run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+        
 
+
+      
       - name: Extract project
         run: unzip -o Better_Version_of_Me_Android_Project.zip -d source
 
